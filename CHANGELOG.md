@@ -5,6 +5,7 @@ All notable changes will be recorded here. Use Semantic Versioning; pre-1.0 vers
 ## [Unreleased]
 
 ### Added
+- Public repository, protected PR workflow, security features, milestones and linked implementation board.
 - Initial product specifications, engineering guidelines and repository automation templates.
 
 ### Changed
