@@ -1,26 +1,45 @@
 # Initialization record — 2026-12-10
 
-## Completed locally
+## Current status
 
-- Read AGENTS.md, all specifications under docs/, scripts, hooks, issue templates and workflows. Preserved the product vision; no application implementation started.
-- Initialized main; configured repository-local Conventional Commit hook and GitHub noreply identity. Global Git identity is unchanged.
-- Strengthened tracked-file checks for private/build artifacts, common credential patterns, symlinks, size limits, UTF-8/newlines, relative links and immutable action pins. Manual review remains required; pattern scanning does not prove absence of every secret.
-- Updated checkout pins to verified actions/checkout v7.0.1 commit. Active workflows use least privileges; PR-title validation does not check out PR code. macOS/release templates remain inactive.
-- Added eight dependency-ordered 0.1 task specifications and release procedures; clarified the 0.1/0.2 boundary and recorded ADR 0002.
-- Reviewed all publication-candidate text and tracked paths. Finder metadata, credentials, private data, archives and build outputs are excluded. No app, generated study materials or signing assets are tracked.
+Repository initialization is technically complete. The owner approved MIT publication with highoncodeine as copyright holder, superseding the earlier publication hold. Public repository: [highoncodeine/specs](https://github.com/highoncodeine/specs). Development board: [specs development](https://github.com/users/highoncodeine/projects/1/views/2). No application implementation, installer or release exists.
 
-## Environment and validation
+M01-01 is ready to start. Storage, editor and extraction implementation choices remain gated by M01-02/06/07; these are planned engineering decisions, not initialization blockers. The roadmap's 0.0 owner review of final settings/ADRs remains an explicit review gate; the milestone is left open rather than claiming that review occurred. No 0.1 or functional FR/NFR acceptance gate is claimed complete.
 
-Git 2.50.1, Swift 6.2.4, Python 3.14.6, Homebrew 7.0.17 and GitHub CLI 2.106.0 were available. Installed actionlint 1.7.12 with its Homebrew shellcheck dependency. Existing GitHub login was verified, and the owner completed Projects OAuth authorization. Authentication material remains outside the repository.
+## Local foundation and publication audit
 
-Executed successfully: repository validator; all 8 Python unit tests; positive/negative commit-hook smoke checks; ignore-rule samples; shell syntax checks; ShellCheck; actionlint on both active workflows and both inactive templates; staged whitespace validation. No application tests, native builds or GitHub Actions runs occurred. Full Xcode is absent; xcodebuild reports that the active Command Line Tools directory is insufficient. Approximately 25 GiB free space was observed; no files were deleted to make space.
+- Read AGENTS.md, all specifications, scripts, hooks, issue templates and workflows. Preserved the local-first product vision and milestone boundaries.
+- Initialized main with repository-local Conventional Commit hooks and a GitHub noreply identity; global Git identity is unchanged. Preserved the initial commit and added an atomic approved-license commit.
+- Audited all 45 tracked files and all 45 historical blobs before first publication. No credential patterns or private materials were found. Pattern checks supplement manual review; they do not prove absence of every possible secret.
+- Finder metadata, credentials, private data, archives and build outputs remain excluded. No app code, generated study materials, real databases or signing assets are tracked.
+- Repository checks cover tracked paths, common credential patterns, symlinks, file-size bounds, text hygiene, relative links and immutable action pins. GitHub Actions checkout is pinned to verified v7.0.1.
+- Added eight dependency-ordered 0.1 tasks, release procedures and ADR 0002. Changes support repository aspects of NFR-002/006/007 without claiming application functionality.
 
-## Publication hold and unfinished work
+## Verified development environment
 
-The owner explicitly chose “Keep unpublished; license not approved yet.” LICENSE retains the original proposed MIT text with “Copyright (c) 2026 specs contributors”; it has not been accepted for public publication. No GitHub repository, remote, push, issue, milestone, project board, branch protection or security setting has been created/configured for specs. GitHub setup remains pending, and 0.0 is not complete.
+Full Xcode 27.2 (27B52) is installed and selected at `/Applications/Xcode.app/Contents/Developer`. First-launch readiness checks pass. `xcrun swift` reports Swift 6.4.2; macOS SDK 27.2 resolves, and a temporary Swift/Foundation compile/run passed. Initial sandbox cache warnings disappeared when the verification ran with normal system-cache access. No global developer-directory change was needed.
 
-After license/copyright approval, create the empty public repository under highoncodeine, push the audited commit, apply [GitHub settings](GITHUB.md), create milestone issues from [the reviewed backlog](MILESTONE_0_1.md), link a development board, and verify actual remote checks/settings. Do not infer license approval from elapsed time or GitHub authentication.
+Git 2.50.1, Python 3.14.6, Homebrew 7.0.17 and GitHub CLI 2.106.0 were verified during initial setup. actionlint 1.7.12 and ShellCheck are installed as development tools. Existing GitHub authentication and owner-authorized Projects scope work; authentication material remains outside the repository.
 
-Xcode installation and Apple first-launch/license prompts require owner interaction. After installation, verify the developer directory and exact toolchain before M01-01. Storage, editor and extraction implementation decisions remain gated by M01-02/06/07. No functional FR/NFR is claimed satisfied by bootstrap alone; repository preparation supports NFR-002/006/007.
+Local validation: all 8 Python tests pass; tracked-file validation, positive/negative commit-hook checks, ignore-rule samples, shell syntax, ShellCheck, actionlint on active/inactive workflows and staged whitespace checks pass. The temporary compiler smoke test is not an app build. The macOS 15+ deployment target still requires actual project/runtime validation in M01-01.
 
-Recommended next implementation task: M01-01, native app shell and shared core, once Xcode is ready. Subsequent persistence work depends on the storage ADR. Do not activate application CI or mark 0.1 complete before its acceptance gates pass.
+## Verified GitHub configuration
+
+- Public repository, main default branch, description and six relevant topics; Issues enabled.
+- Squash merging only, PR title as squash subject, PR body as squash message, automatic head-branch deletion.
+- Main protection enforced for administrators: PR required, up-to-date `validate` and `conventional-title` checks bound to GitHub Actions, linear history and resolved conversations; force pushes and branch deletion prohibited. Zero reviewer approvals for the solo maintainer; require approvals when collaborators join.
+- Actions default token permissions are read-only; Actions cannot approve PRs.
+- Dependabot alerts/security updates, secret scanning, push protection and private vulnerability reporting enabled and read back. Secret-scanning and dependency-alert queries returned zero alerts at verification time.
+- Eleven project-specific labels supplement default labels; existing issue templates use valid default labels. Seven version milestones (0.0–0.5 and 1.0) exist.
+- [Issues #1–#8](https://github.com/highoncodeine/specs/issues?q=is%3Aissue+milestone%3A0.1) preserve requirement IDs, dependencies and acceptance criteria from MILESTONE_0_1.md. All belong to 0.1 and the public linked project. Board statuses: Backlog, Ready, In progress, Review, Done. #1 is Ready; remaining tasks are Backlog.
+
+## Hosted workflow evidence
+
+- Initial main [Repository checks](https://github.com/highoncodeine/specs/actions/runs/48582180015) passed; initial Dependabot update processing also passed.
+- The first PR-title run failed at startup because GitHub's public-repository policy blocks `pull_request_target` by default. Fixed the workflow to use `pull_request`, with no token permissions and no checkout, rather than weakening that policy.
+- On initialization [PR #9](https://github.com/highoncodeine/specs/pull/9), [Repository checks](https://github.com/highoncodeine/specs/actions/runs/48583095371) and [PR title](https://github.com/highoncodeine/specs/actions/runs/48583095472) both passed after the fix. The final revision must pass the same protected checks before squash merge; inspect the PR for the final run/merge evidence.
+- Application CI and release templates remain inactive intentionally. There is no native app/scheme to build yet, no signing credentials in CI, and no release tag or artifact. Code scanning for application code is deferred until such code exists.
+
+## Next task
+
+[M01-01 / issue #1](https://github.com/highoncodeine/specs/issues/1): native SwiftUI app shell, one shared platform-neutral SpecsCore package, a shared specs scheme and meaningful tests. Follow [BOOTSTRAP.md](BOOTSTRAP.md) and the [0.1 backlog](MILESTONE_0_1.md). Keep application implementation in its own feature branch and do not activate macOS CI before the local build/test gate passes.

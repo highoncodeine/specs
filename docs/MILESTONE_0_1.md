@@ -1,8 +1,10 @@
 # Milestone 0.1 implementation backlog
 
-Status: planned, not implemented. No milestone acceptance gate has passed. Each task becomes one GitHub issue; dependencies below use stable task IDs. Scope implements parts of FR-001/002/012/017/018 and NFR-002/003/004/005/006/007. Extraction, search and full editor behavior remain 0.2; generation is not part of 0.1.
+Status: planned, not implemented. No milestone acceptance gate has passed. Each task is tracked in a GitHub issue; dependencies below use stable task IDs. Scope implements parts of FR-001/002/012/017/018 and NFR-002/003/004/005/006/007. Extraction, search and full editor behavior remain 0.2; generation is not part of 0.1.
 
 ## M01-01 — Verify Xcode and establish native app shell
+
+Tracking: [issue #1](https://github.com/highoncodeine/specs/issues/1).
 
 Requirements: FR-018, NFR-005, NFR-006, NFR-007. Dependencies: full Xcode installation and first launch.
 
@@ -16,6 +18,8 @@ Acceptance:
 
 ## M01-02 — Decide storage through migration and recovery spike
 
+Tracking: [issue #2](https://github.com/highoncodeine/specs/issues/2).
+
 Requirements: NFR-002, NFR-004, NFR-006, FR-017. Dependencies: M01-01.
 
 Evaluate SQLite/GRDB against native alternatives using temporary synthetic data. Choose the smallest approach that supports FTS5, explicit migrations and crash recovery. Do not add a dependency until its license and maintenance are reviewed.
@@ -28,6 +32,8 @@ Acceptance:
 
 ## M01-03 — Implement persistent folder operations
 
+Tracking: [issue #3](https://github.com/highoncodeine/specs/issues/3).
+
 Requirements: FR-001, NFR-004, NFR-005. Dependencies: M01-01, M01-02.
 
 Implement native folder creation, rename, move and deletion over the chosen repository abstraction.
@@ -39,6 +45,8 @@ Acceptance:
 - Storage failures leave UI/data consistent; keyboard, undo/recovery and VoiceOver paths are checked.
 
 ## M01-04 — Implement bounded managed import service
+
+Tracking: [issue #4](https://github.com/highoncodeine/specs/issues/4).
 
 Requirements: FR-002, FR-012, FR-017, NFR-002, NFR-003, NFR-004. Dependencies: M01-02.
 
@@ -53,6 +61,8 @@ Acceptance:
 
 ## M01-05 — Connect native import UI and processing states
 
+Tracking: [issue #5](https://github.com/highoncodeine/specs/issues/5).
+
 Requirements: FR-002, FR-012, FR-018, NFR-003, NFR-005. Dependencies: M01-03, M01-04.
 
 Connect picker and drag/drop to the same import service with sandbox-compatible scoped access. UI must distinguish imported from extracted/ready-for-generation.
@@ -66,6 +76,8 @@ Acceptance:
 
 ## M01-06 — Validate TextKit block editing feasibility
 
+Tracking: [issue #6](https://github.com/highoncodeine/specs/issues/6).
+
 Requirements: FR-008, FR-009, NFR-005, NFR-006. Dependencies: M01-01.
 
 Build a bounded engineering spike, not the shipping editor. Compare native TextKit bridging and SwiftUI text editing against the required block interactions.
@@ -78,6 +90,8 @@ Acceptance:
 
 ## M01-07 — Validate extraction and preview feasibility
 
+Tracking: [issue #7](https://github.com/highoncodeine/specs/issues/7).
+
 Requirements: FR-003, FR-004, FR-009, NFR-002, NFR-003. Dependencies: M01-01.
 
 Spike PDFKit, bounded Open XML and plain text extraction with source locators; test Quick Look availability and slide/page navigation. No full search index or parser pipeline yet.
@@ -89,6 +103,8 @@ Acceptance:
 - ADR documents parser/dependency choices, licenses and remaining 0.2 work; no private course content is used.
 
 ## M01-08 — Activate macOS CI and verify the 0.1 acceptance gate
+
+Tracking: [issue #8](https://github.com/highoncodeine/specs/issues/8).
 
 Requirements: NFR-003, NFR-004, NFR-005, NFR-007. Dependencies: M01-01 through M01-07.
 
