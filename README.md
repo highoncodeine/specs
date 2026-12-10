@@ -21,4 +21,4 @@ Stage reviewed files, then run `python3 scripts/check_repo.py` and `python3 -m u
 
 ## License
 
-MIT is the proposed license for the free core; confirm the copyright holder and license before making the repository public. Optional paid functionality is outside this release scope.
+The free core is licensed under the [MIT License](LICENSE). Copyright (c) 2026 highoncodeine. Optional paid functionality is outside this release scope.
