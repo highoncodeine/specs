@@ -1,0 +1,21 @@
+name: PR title
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+permissions: {}
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate title without checking out PR code
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          s = os.environ['PR_TITLE']
+          pattern = r'(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\([a-z0-9][a-z0-9/-]*\))?!?: [^\s].*'
+          if not (len(s) <= 100 and re.fullmatch(pattern, s) and not any(ord(c) < 32 or ord(c) == 127 for c in s) and not s.endswith('.') and s == s.rstrip()):
+              sys.exit('PR title must follow Conventional Commits project policy.')
+          PY

@@ -1,0 +1,46 @@
+# INACTIVE: design template; activate only after implementing signed build script.
+# Requires release environment and repository permissions reviewed by maintainer.
+name: Draft release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag on tested main (vX.Y.Z)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: macos-26
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Validate version
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tag on main
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          git merge-base --is-ancestor "refs/tags/$TAG" origin/main
+      - run: bash scripts/test-macos.sh
+      - name: Build, sign, notarize and verify (not implemented)
+        run: |
+          test -f scripts/build-release.sh
+          bash scripts/build-release.sh
+          test -f dist/specs.dmg
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release create "$TAG" dist/specs.dmg --verify-tag --draft --generate-notes
