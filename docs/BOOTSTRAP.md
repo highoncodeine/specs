@@ -1,6 +1,6 @@
 # Bootstrap and next implementation task
 
-Start with M01-01 in [the 0.1 backlog](MILESTONE_0_1.md), after full Xcode is installed. Repository initialization does not authorize full app implementation. Review the files and use the prompt below. This pack is not an Xcode project yet. Do not create the full app in one task.
+Start with M01-01 in [the 0.1 backlog](MILESTONE_0_1.md), with the verified full Xcode installation. Repository initialization does not authorize full app implementation. Review the files and use the prompt below. This pack is not an Xcode project yet. Do not create the full app in one task.
 
 ```
 Read AGENTS.md, docs/PRODUCT.md, REQUIREMENTS.md, ARCHITECTURE.md,
@@ -18,3 +18,7 @@ risks, changed files, next task and a Conventional Commit title.
 ```
 
 Planned source layout (created by Codex as needed): `App/macOS/`, `Packages/SpecsCore/Sources/SpecsCore/`, `Packages/SpecsCore/Tests/`, `Tests/Fixtures/`, app UI test target. Keep Swift files organized by feature or service; no empty scaffolding. Record bundle identifier, deployment target, exact Xcode version and scheme once created. Validate shared scheme tracked, no user state, reproducible package resolution. Run on real Mac before trusting CI.
+
+## Verified development toolchain
+
+Initialization verified Xcode 27.2 (27B52), Swift 6.4.2 and macOS SDK 27.2. The active developer directory is `/Applications/Xcode.app/Contents/Developer`; first-launch checks and a temporary Swift/Foundation compile/run passed. The deployment target remains macOS 15+ Apple Silicon, to be validated in M01-01. No app project, scheme or native application test exists yet; do not confuse the toolchain smoke test with an application build. Select and validate a compatible hosted Xcode version before activating macOS CI in M01-08.
